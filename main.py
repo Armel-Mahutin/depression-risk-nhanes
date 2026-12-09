@@ -21,9 +21,10 @@ DISCLAIMER = (
 
 app = FastAPI(
     title="Depression Risk Screening API",
-    version="1.0.0",
-    description="Estimates the probability of depressive symptoms (PHQ-9 item 2) from "
-    "socio-demographic and lifestyle answers. Trained on NHANES 2009-2012. " + DISCLAIMER,
+    version="2.0.0",
+    description="Estimates the probability of a positive PHQ-2 depression screen (score >= 3) from "
+    "socio-demographic, lifestyle and health answers, without any question on mood. Developed on "
+    "NHANES 2009-2010 (survey-weighted), temporally validated on 2011-2012. " + DISCLAIMER,
 )
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["*"])
 

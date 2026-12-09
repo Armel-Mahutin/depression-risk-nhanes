@@ -38,7 +38,7 @@ SHOW = {
 T = {
     "fr": {
         "title": "Dépistage du risque de symptômes dépressifs",
-        "intro": "Estimation du risque de symptômes dépressifs à partir de questions sociodémographiques et de mode de vie. Modèle entraîné sur l'enquête américaine NHANES 2009-2012.",
+        "intro": "Estimation de la probabilité d'un dépistage PHQ-2 positif (score ≥ 3) à partir de questions sociodémographiques, de mode de vie et de santé, sans aucune question sur l'humeur. Modèle développé sur l'enquête américaine NHANES 2009-2010 (pondérée) et validé sur le cycle suivant, 2011-2012. Usage visé : repérer un risque dans des données où l'humeur n'est pas mesurée. Si vous pouvez répondre vous-même, les deux questions du PHQ-2 restent le premier dépistage recommandé.",
         "disclaimer": "Projet pédagogique. Cette estimation n'est pas un diagnostic et ne remplace pas un professionnel de santé. Si vous vous sentez déprimé(e), sans espoir, ou si vous pensez à vous faire du mal, contactez un médecin ou une ligne d'écoute (en France : 3114, numéro national de prévention du suicide).",
         "form": "Votre profil", "submit": "Estimer le risque", "result": "Résultat",
         "prob": "Risque estimé", "prev": "Moyenne dans la population",
@@ -55,7 +55,7 @@ T = {
     },
     "en": {
         "title": "Depressive symptoms risk screening",
-        "intro": "Estimates the risk of depressive symptoms from socio-demographic and lifestyle questions. Model trained on the US NHANES 2009-2012 survey.",
+        "intro": "Estimates the probability of a positive PHQ-2 screen (score ≥ 3) from socio-demographic, lifestyle and health questions, without any question on mood. Developed on the US NHANES 2009-2010 survey (weighted) and validated on the next cycle, 2011-2012. Intended use: flag risk in data where mood is not measured. If you can answer yourself, the two PHQ-2 questions remain the recommended first screen.",
         "disclaimer": "Educational project. This estimate is not a diagnosis and does not replace a health professional. If you feel low, hopeless or think about harming yourself, please contact a doctor or a local helpline.",
         "form": "Your profile", "submit": "Estimate risk", "result": "Result",
         "prob": "Estimated risk", "prev": "Population average",
@@ -136,11 +136,11 @@ _, meta = load()
 with st.expander(t["about"]):
     st.write(f"**Model**: {meta['model']} · v{meta['version']} · {meta['data']}")
     st.write(f"**Target**: {meta['target']}")
-    st.write("**Test set**:", meta["test"])
+    st.write("**Temporal validation 2011-12 (survey-weighted)**:", meta["test"])
     for img in ["performance.png", "importance.png"]:
         if os.path.exists(img):
             st.image(img)
     st.write("**Most important features**:", ", ".join(d["feature"] for d in meta["importance"][:6]))
-    st.write("**Fairness audit (test set)**")
+    st.write("**Fairness audit (temporal validation 2011-12, survey-weighted)**")
     rows = [{"group": f"{k}: {g}", **v} for k, d in meta["fairness"].items() for g, v in d.items()]
     st.dataframe(pd.DataFrame(rows), hide_index=True)

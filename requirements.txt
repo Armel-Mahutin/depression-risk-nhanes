@@ -9,3 +9,4 @@ pydantic>=2.7
 streamlit>=1.40
 requests>=2.31
 matplotlib>=3.8
+statsmodels==0.15.0

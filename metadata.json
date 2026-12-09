@@ -1,175 +1,511 @@
 {
-  "model": "logistic_regression",
-  "version": "1.0.0",
-  "trained_on": "2026-12-07",
-  "data": "NHANES 2009-2012 (R package NHANES), adults 18+, n=6673 rows, 4272 participants",
-  "target": "Felt down, depressed or hopeless on several days or more in the past 2 weeks (PHQ-9 item 2)",
-  "prevalence": 0.214,
-  "threshold": 0.1418,
-  "cv": {
-    "logistic_regression": {
-      "roc_auc": 0.716,
-      "pr_auc": 0.427,
-      "brier": 0.149
-    },
-    "gradient_boosting": {
-      "roc_auc": 0.681,
-      "pr_auc": 0.409,
-      "brier": 0.157
-    }
+  "model": "logistic_linear {'C': 0.3}",
+  "version": "2.0.0",
+  "trained_on": "2026-12-09",
+  "data": "NHANES 2009-2012 (NHANESraw, real participants, survey-weighted): 10503 adults; development 2009-10 n=5565, temporal validation 2011-12 n=4938",
+  "target": "Positive PHQ-2 depression screen (score >= 3) over the past 2 weeks",
+  "prevalence": 0.068,
+  "threshold": 0.0464,
+  "threshold_development": 0.0467,
+  "cv_development": {
+    "logistic_linear": 0.8056,
+    "logistic_spline": 0.8108,
+    "gradient_boosting": 0.7956
+  },
+  "tuning": {
+    "logistic_linear": [
+      {
+        "params": {
+          "C": 0.01
+        },
+        "log_loss": 0.2079,
+        "roc_auc": 0.7955
+      },
+      {
+        "params": {
+          "C": 0.03
+        },
+        "log_loss": 0.2046,
+        "roc_auc": 0.8017
+      },
+      {
+        "params": {
+          "C": 0.1
+        },
+        "log_loss": 0.2036,
+        "roc_auc": 0.8047
+      },
+      {
+        "params": {
+          "C": 0.3
+        },
+        "log_loss": 0.2036,
+        "roc_auc": 0.8056
+      },
+      {
+        "params": {
+          "C": 1.0
+        },
+        "log_loss": 0.204,
+        "roc_auc": 0.8049
+      }
+    ],
+    "logistic_spline": [
+      {
+        "params": {
+          "C": 0.01
+        },
+        "log_loss": 0.2051,
+        "roc_auc": 0.8015
+      },
+      {
+        "params": {
+          "C": 0.03
+        },
+        "log_loss": 0.2026,
+        "roc_auc": 0.8081
+      },
+      {
+        "params": {
+          "C": 0.1
+        },
+        "log_loss": 0.2021,
+        "roc_auc": 0.8108
+      },
+      {
+        "params": {
+          "C": 0.3
+        },
+        "log_loss": 0.2024,
+        "roc_auc": 0.8108
+      },
+      {
+        "params": {
+          "C": 1.0
+        },
+        "log_loss": 0.2031,
+        "roc_auc": 0.8097
+      }
+    ],
+    "gradient_boosting": [
+      {
+        "params": {
+          "max_iter": 100,
+          "leaves": 7
+        },
+        "log_loss": 0.2063,
+        "roc_auc": 0.7956
+      },
+      {
+        "params": {
+          "max_iter": 100,
+          "leaves": 15
+        },
+        "log_loss": 0.2109,
+        "roc_auc": 0.7868
+      },
+      {
+        "params": {
+          "max_iter": 200,
+          "leaves": 7
+        },
+        "log_loss": 0.2081,
+        "roc_auc": 0.7941
+      },
+      {
+        "params": {
+          "max_iter": 200,
+          "leaves": 15
+        },
+        "log_loss": 0.2173,
+        "roc_auc": 0.78
+      },
+      {
+        "params": {
+          "max_iter": 400,
+          "leaves": 7
+        },
+        "log_loss": 0.2143,
+        "roc_auc": 0.7866
+      },
+      {
+        "params": {
+          "max_iter": 400,
+          "leaves": 15
+        },
+        "log_loss": 0.2292,
+        "roc_auc": 0.7729
+      }
+    ]
   },
   "test": {
-    "roc_auc": 0.727,
-    "pr_auc": 0.437,
-    "brier": 0.148,
-    "sensitivity": 0.818,
-    "specificity": 0.477,
-    "ppv": 0.299,
-    "npv": 0.906
+    "roc_auc": 0.78,
+    "brier": 0.057,
+    "scaled_brier": 0.1,
+    "observed_over_expected": 1.024,
+    "intercept": 0.03,
+    "slope": 0.882,
+    "sensitivity": 0.757,
+    "specificity": 0.639,
+    "ppv": 0.133,
+    "npv": 0.973,
+    "screen_positive_rate": 0.388
+  },
+  "validation": {
+    "roc_auc": {
+      "estimate": 0.7805,
+      "ci95": [
+        0.7374,
+        0.8261
+      ]
+    },
+    "brier": {
+      "estimate": 0.0572,
+      "ci95": [
+        0.0476,
+        0.0672
+      ]
+    },
+    "observed_over_expected": {
+      "estimate": 1.0241,
+      "ci95": [
+        0.8746,
+        1.1703
+      ]
+    },
+    "prevalence": {
+      "estimate": 0.0683,
+      "ci95": [
+        0.0553,
+        0.0819
+      ]
+    },
+    "scaled_brier": {
+      "estimate": 0.1004,
+      "ci95": [
+        0.0675,
+        0.1312
+      ]
+    },
+    "intercept": {
+      "estimate": 0.0296,
+      "ci95": [
+        -0.1619,
+        0.2003
+      ]
+    },
+    "slope": {
+      "estimate": 0.8821,
+      "ci95": [
+        0.7636,
+        1.0185
+      ]
+    },
+    "sensitivity": {
+      "estimate": 0.7574,
+      "ci95": [
+        0.6606,
+        0.8412
+      ]
+    },
+    "specificity": {
+      "estimate": 0.6388,
+      "ci95": [
+        0.6004,
+        0.6727
+      ]
+    },
+    "ppv": {
+      "estimate": 0.1332,
+      "ci95": [
+        0.1034,
+        0.1615
+      ]
+    },
+    "npv": {
+      "estimate": 0.9729,
+      "ci95": [
+        0.9648,
+        0.9821
+      ]
+    },
+    "screen_positive_rate": {
+      "estimate": 0.3882,
+      "ci95": [
+        0.3497,
+        0.4294
+      ]
+    }
+  },
+  "benchmarks_validation_auc": {
+    "age_sex": 0.5397,
+    "self_rated_health_only": 0.693,
+    "age_sex_health": 0.7054,
+    "auc_gain_over_age_sex_health": {
+      "estimate": 0.0751,
+      "ci95": [
+        0.0394,
+        0.1049
+      ]
+    }
+  },
+  "sensitivity_analyses": {
+    "outcome_upper_bound_most_scored_3": {
+      "estimate": 0.7674,
+      "ci95": [
+        0.7247,
+        0.8045
+      ]
+    },
+    "unweighted_auc": 0.7815
   },
   "fairness": {
     "Gender": {
       "female": {
-        "n": 652,
-        "prevalence": 0.245,
-        "roc_auc": 0.722,
-        "sensitivity": 0.9,
-        "specificity": 0.36,
-        "ppv": 0.314,
-        "npv": 0.917
+        "n": 2448,
+        "cases": 232,
+        "prevalence": 0.078,
+        "roc_auc": 0.794,
+        "observed_over_expected": 1.0,
+        "sensitivity": 0.823,
+        "specificity": 0.577
       },
       "male": {
-        "n": 679,
-        "prevalence": 0.184,
-        "roc_auc": 0.717,
-        "sensitivity": 0.712,
-        "specificity": 0.581,
-        "ppv": 0.277,
-        "npv": 0.899
+        "n": 2490,
+        "cases": 160,
+        "prevalence": 0.059,
+        "roc_auc": 0.751,
+        "observed_over_expected": 1.058,
+        "sensitivity": 0.667,
+        "specificity": 0.701
       }
     },
     "Race1": {
       "Black": {
-        "n": 147,
-        "prevalence": 0.299,
-        "roc_auc": 0.745,
-        "sensitivity": 0.955,
-        "specificity": 0.311,
-        "ppv": 0.372,
-        "npv": 0.941
+        "n": 1325,
+        "cases": 105,
+        "prevalence": 0.084,
+        "roc_auc": 0.758,
+        "observed_over_expected": 0.902,
+        "sensitivity": 0.801,
+        "specificity": 0.503
       },
       "Hispanic": {
-        "n": 65,
-        "prevalence": 0.323,
-        "roc_auc": 0.781,
-        "sensitivity": 0.905,
-        "specificity": 0.364,
-        "ppv": 0.404,
-        "npv": 0.889
+        "n": 506,
+        "cases": 68,
+        "prevalence": 0.128,
+        "roc_auc": 0.792,
+        "observed_over_expected": 1.491,
+        "sensitivity": 0.838,
+        "specificity": 0.521
       },
       "Mexican": {
-        "n": 103,
-        "prevalence": 0.32,
-        "roc_auc": 0.643,
-        "sensitivity": 0.818,
-        "specificity": 0.314,
-        "ppv": 0.36,
-        "npv": 0.786
+        "n": 483,
+        "cases": 23,
+        "prevalence": 0.046,
+        "roc_auc": 0.763,
+        "observed_over_expected": 0.586,
+        "sensitivity": 0.887,
+        "specificity": 0.491
       },
       "Other": {
-        "n": 85,
-        "prevalence": 0.2,
-        "roc_auc": 0.685,
-        "sensitivity": 0.765,
-        "specificity": 0.544,
-        "ppv": 0.295,
-        "npv": 0.902
+        "n": 785,
+        "cases": 50,
+        "prevalence": 0.061,
+        "roc_auc": 0.761,
+        "observed_over_expected": 1.007,
+        "sensitivity": 0.691,
+        "specificity": 0.658
       },
       "White": {
-        "n": 931,
-        "prevalence": 0.183,
-        "roc_auc": 0.721,
-        "sensitivity": 0.776,
-        "specificity": 0.515,
-        "ppv": 0.263,
-        "npv": 0.912
+        "n": 1839,
+        "cases": 146,
+        "prevalence": 0.063,
+        "roc_auc": 0.783,
+        "observed_over_expected": 1.059,
+        "sensitivity": 0.729,
+        "specificity": 0.686
+      }
+    }
+  },
+  "fairness_ci95": {
+    "Gender": {
+      "female": {
+        "roc_auc": [
+          0.7634,
+          0.8241
+        ],
+        "observed_over_expected": [
+          0.8302,
+          1.1459
+        ],
+        "sensitivity": [
+          0.7379,
+          0.8988
+        ]
+      },
+      "male": {
+        "roc_auc": [
+          0.6792,
+          0.8321
+        ],
+        "observed_over_expected": [
+          0.8608,
+          1.259
+        ],
+        "sensitivity": [
+          0.5361,
+          0.7948
+        ]
+      }
+    },
+    "Race1": {
+      "Black": {
+        "roc_auc": [
+          0.7258,
+          0.799
+        ],
+        "observed_over_expected": [
+          0.6852,
+          1.0613
+        ],
+        "sensitivity": [
+          0.73,
+          0.8865
+        ]
+      },
+      "Hispanic": {
+        "roc_auc": [
+          0.6814,
+          0.8425
+        ],
+        "observed_over_expected": [
+          1.0392,
+          1.945
+        ],
+        "sensitivity": [
+          0.5585,
+          0.9546
+        ]
+      },
+      "Mexican": {
+        "roc_auc": [
+          0.5819,
+          0.9054
+        ],
+        "observed_over_expected": [
+          0.3014,
+          0.8068
+        ],
+        "sensitivity": [
+          0.657,
+          1.0
+        ]
+      },
+      "Other": {
+        "roc_auc": [
+          0.6664,
+          0.8306
+        ],
+        "observed_over_expected": [
+          0.7291,
+          1.4088
+        ],
+        "sensitivity": [
+          0.5355,
+          0.8331
+        ]
+      },
+      "White": {
+        "roc_auc": [
+          0.7246,
+          0.8523
+        ],
+        "observed_over_expected": [
+          0.8442,
+          1.228
+        ],
+        "sensitivity": [
+          0.5497,
+          0.8637
+        ]
       }
     }
   },
   "importance": [
     {
       "feature": "HealthGen",
-      "importance": 0.036
-    },
-    {
-      "feature": "MaritalStatus",
-      "importance": 0.0217
-    },
-    {
-      "feature": "Age",
-      "importance": 0.0148
-    },
-    {
-      "feature": "Poverty",
-      "importance": 0.0118
-    },
-    {
-      "feature": "DaysPhysHlthBad",
-      "importance": 0.0104
-    },
-    {
-      "feature": "Gender",
-      "importance": 0.0086
-    },
-    {
-      "feature": "Work",
-      "importance": 0.0077
-    },
-    {
-      "feature": "PhysActive",
-      "importance": 0.0063
-    },
-    {
-      "feature": "AlcoholYear",
-      "importance": 0.005
-    },
-    {
-      "feature": "HomeOwn",
-      "importance": 0.0048
-    },
-    {
-      "feature": "SleepHrsNight",
-      "importance": 0.0047
+      "importance": 0.0431
     },
     {
       "feature": "SleepTrouble",
-      "importance": 0.0046
+      "importance": 0.0397
     },
     {
-      "feature": "SmokingStatus",
+      "feature": "DaysPhysHlthBad",
+      "importance": 0.0231
+    },
+    {
+      "feature": "Poverty",
+      "importance": 0.0128
+    },
+    {
+      "feature": "Work",
+      "importance": 0.009
+    },
+    {
+      "feature": "PhysActive",
+      "importance": 0.0069
+    },
+    {
+      "feature": "Age",
+      "importance": 0.0068
+    },
+    {
+      "feature": "MaritalStatus",
+      "importance": 0.005
+    },
+    {
+      "feature": "Gender",
       "importance": 0.0012
     },
     {
-      "feature": "BMI",
-      "importance": 0.0008
+      "feature": "SmokingStatus",
+      "importance": 0.0007
     },
     {
-      "feature": "Diabetes",
-      "importance": 0.0
+      "feature": "AlcoholYear",
+      "importance": 0.0004
     },
     {
       "feature": "Education",
-      "importance": -0.0018
+      "importance": 0.0004
+    },
+    {
+      "feature": "BMI",
+      "importance": -0.0002
+    },
+    {
+      "feature": "Diabetes",
+      "importance": -0.0003
+    },
+    {
+      "feature": "HomeOwn",
+      "importance": -0.0011
+    },
+    {
+      "feature": "SleepHrsNight",
+      "importance": -0.0057
     }
   ],
   "reference": {
     "Age": 46.0,
-    "Poverty": 2.96,
-    "BMI": 27.740000000000002,
+    "Poverty": 2.91,
+    "BMI": 27.6,
     "SleepHrsNight": 7.0,
     "AlcoholYear": 24.0,
     "DaysPhysHlthBad": 0.0,
-    "Gender": "male",
+    "Gender": "female",
     "Education": "Some College",
     "MaritalStatus": "Married",
     "HomeOwn": "Own",
