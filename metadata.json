@@ -1,0 +1,183 @@
+{
+  "model": "logistic_regression",
+  "version": "1.0.0",
+  "trained_on": "2026-12-07",
+  "data": "NHANES 2009-2012 (R package NHANES), adults 18+, n=6673 rows, 4272 participants",
+  "target": "Felt down, depressed or hopeless on several days or more in the past 2 weeks (PHQ-9 item 2)",
+  "prevalence": 0.214,
+  "threshold": 0.1418,
+  "cv": {
+    "logistic_regression": {
+      "roc_auc": 0.716,
+      "pr_auc": 0.427,
+      "brier": 0.149
+    },
+    "gradient_boosting": {
+      "roc_auc": 0.681,
+      "pr_auc": 0.409,
+      "brier": 0.157
+    }
+  },
+  "test": {
+    "roc_auc": 0.727,
+    "pr_auc": 0.437,
+    "brier": 0.148,
+    "sensitivity": 0.818,
+    "specificity": 0.477,
+    "ppv": 0.299,
+    "npv": 0.906
+  },
+  "fairness": {
+    "Gender": {
+      "female": {
+        "n": 652,
+        "prevalence": 0.245,
+        "roc_auc": 0.722,
+        "sensitivity": 0.9,
+        "specificity": 0.36,
+        "ppv": 0.314,
+        "npv": 0.917
+      },
+      "male": {
+        "n": 679,
+        "prevalence": 0.184,
+        "roc_auc": 0.717,
+        "sensitivity": 0.712,
+        "specificity": 0.581,
+        "ppv": 0.277,
+        "npv": 0.899
+      }
+    },
+    "Race1": {
+      "Black": {
+        "n": 147,
+        "prevalence": 0.299,
+        "roc_auc": 0.745,
+        "sensitivity": 0.955,
+        "specificity": 0.311,
+        "ppv": 0.372,
+        "npv": 0.941
+      },
+      "Hispanic": {
+        "n": 65,
+        "prevalence": 0.323,
+        "roc_auc": 0.781,
+        "sensitivity": 0.905,
+        "specificity": 0.364,
+        "ppv": 0.404,
+        "npv": 0.889
+      },
+      "Mexican": {
+        "n": 103,
+        "prevalence": 0.32,
+        "roc_auc": 0.643,
+        "sensitivity": 0.818,
+        "specificity": 0.314,
+        "ppv": 0.36,
+        "npv": 0.786
+      },
+      "Other": {
+        "n": 85,
+        "prevalence": 0.2,
+        "roc_auc": 0.685,
+        "sensitivity": 0.765,
+        "specificity": 0.544,
+        "ppv": 0.295,
+        "npv": 0.902
+      },
+      "White": {
+        "n": 931,
+        "prevalence": 0.183,
+        "roc_auc": 0.721,
+        "sensitivity": 0.776,
+        "specificity": 0.515,
+        "ppv": 0.263,
+        "npv": 0.912
+      }
+    }
+  },
+  "importance": [
+    {
+      "feature": "HealthGen",
+      "importance": 0.036
+    },
+    {
+      "feature": "MaritalStatus",
+      "importance": 0.0217
+    },
+    {
+      "feature": "Age",
+      "importance": 0.0148
+    },
+    {
+      "feature": "Poverty",
+      "importance": 0.0118
+    },
+    {
+      "feature": "DaysPhysHlthBad",
+      "importance": 0.0104
+    },
+    {
+      "feature": "Gender",
+      "importance": 0.0086
+    },
+    {
+      "feature": "Work",
+      "importance": 0.0077
+    },
+    {
+      "feature": "PhysActive",
+      "importance": 0.0063
+    },
+    {
+      "feature": "AlcoholYear",
+      "importance": 0.005
+    },
+    {
+      "feature": "HomeOwn",
+      "importance": 0.0048
+    },
+    {
+      "feature": "SleepHrsNight",
+      "importance": 0.0047
+    },
+    {
+      "feature": "SleepTrouble",
+      "importance": 0.0046
+    },
+    {
+      "feature": "SmokingStatus",
+      "importance": 0.0012
+    },
+    {
+      "feature": "BMI",
+      "importance": 0.0008
+    },
+    {
+      "feature": "Diabetes",
+      "importance": 0.0
+    },
+    {
+      "feature": "Education",
+      "importance": -0.0018
+    }
+  ],
+  "reference": {
+    "Age": 46.0,
+    "Poverty": 2.96,
+    "BMI": 27.740000000000002,
+    "SleepHrsNight": 7.0,
+    "AlcoholYear": 24.0,
+    "DaysPhysHlthBad": 0.0,
+    "Gender": "male",
+    "Education": "Some College",
+    "MaritalStatus": "Married",
+    "HomeOwn": "Own",
+    "Work": "Working",
+    "PhysActive": "Yes",
+    "SleepTrouble": "No",
+    "SmokingStatus": "Never",
+    "HealthGen": "Good",
+    "Diabetes": "No"
+  }
+}
