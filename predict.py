@@ -11,9 +11,11 @@ import io
 import joblib
 import numpy as np
 
-from .features import FEATURES, to_frame
+from features import FEATURES, to_frame
 
-MODEL_DIR = Path(__file__).resolve().parent.parent / "model"
+HERE = Path(__file__).resolve().parent
+# Model files sit next to this file (flat layout) or in a "model" folder.
+MODEL_DIR = HERE if (HERE / "metadata.json").exists() else HERE / "model"
 
 LABELS = {
     "Age": "Age", "Poverty": "Income-to-poverty ratio", "BMI": "BMI",

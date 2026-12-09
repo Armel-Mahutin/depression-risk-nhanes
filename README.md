@@ -12,7 +12,7 @@ Can routinely collected socio-demographic, lifestyle and self-rated health infor
 
 ## Data
 
-- **Source**: US National Health and Nutrition Examination Survey (NHANES) 2009-2012, as distributed in the R package `NHANES` (resampled to be representative of the US population). To retrain, export it to `data/nhanes.csv` (in R: `install.packages("NHANES"); write.csv(NHANES::NHANES, "data/nhanes.csv", row.names = FALSE)`).
+- **Source**: US National Health and Nutrition Examination Survey (NHANES) 2009-2012, as distributed in the R package `NHANES` (resampled to be representative of the US population). To retrain, export it to `nhanes.csv` (in R: `install.packages("NHANES"); write.csv(NHANES::NHANES, "nhanes.csv", row.names = FALSE)`).
 - **Population**: adults aged 18+ who answered the depression item: 6,673 rows, 4,272 participants.
 - **Outcome**: feeling down, depressed or hopeless on *several days or more* in the past two weeks (PHQ-9 item 2). Prevalence: 21.4%.
 - **Predictors** (16): age, sex, education, marital status, income-to-poverty ratio, housing, employment, BMI, physical activity, sleep duration, sleep trouble, smoking, alcohol, self-rated health, days of poor physical health, diabetes.
@@ -53,15 +53,14 @@ Cross-sectional data, so associations are not causal. The data come from the US 
 ## Project structure
 
 ```
-deprisk/features.py   feature definitions shared by training, API and app
-deprisk/predict.py    loading the model, prediction and explanations
-train.py              training, evaluation, fairness audit, figures
-api/main.py           FastAPI REST API (/predict, /model-info, /health)
-app.py                Streamlit web app (French / English)
-model/                trained model (base64 text) and metadata
-reports/              figures
-tests/                API tests (pytest)
-Dockerfile            API container (Hugging Face Spaces / Render)
+features.py       feature definitions shared by training, API and app
+predict.py        loading the model, prediction and explanations
+train.py          training, evaluation, fairness audit, figures
+main.py           FastAPI REST API (/predict, /model-info, /health)
+app.py            Streamlit web app (French / English)
+model.b64         trained model (base64 text) · metadata.json: metrics and settings
+testapi.py        API tests (pytest)
+Dockerfile        API container (Hugging Face Spaces / Render)
 ```
 
 ## Run locally
@@ -69,7 +68,7 @@ Dockerfile            API container (Hugging Face Spaces / Render)
 ```bash
 pip install -r requirements.txt
 python train.py                      # retrain (optional, the model is included)
-uvicorn api.main:app --reload        # API on http://127.0.0.1:8000/docs
+uvicorn main:app --reload            # API on http://127.0.0.1:8000/docs
 streamlit run app.py                 # web app on http://localhost:8501
 pytest                               # tests
 ```

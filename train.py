@@ -26,12 +26,12 @@ from sklearn.model_selection import GroupShuffleSplit, StratifiedGroupKFold, cro
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from deprisk.features import CATEGORICAL, FEATURES, NUMERIC, build_dataset, load_raw
+from features import CATEGORICAL, FEATURES, NUMERIC, build_dataset, load_raw
 
 SEED = 2026
 ROOT = Path(__file__).parent
-MODEL_DIR = ROOT / "model"
-REPORT_DIR = ROOT / "reports"
+MODEL_DIR = ROOT
+REPORT_DIR = ROOT
 TARGET_SENSITIVITY = 0.80
 
 
@@ -96,7 +96,7 @@ def at_threshold(y, p, t) -> dict:
 def main() -> None:
     MODEL_DIR.mkdir(exist_ok=True)
     REPORT_DIR.mkdir(exist_ok=True)
-    data = build_dataset(load_raw(ROOT / "data" / "nhanes.csv"))
+    data = build_dataset(load_raw(ROOT / "nhanes.csv"))
     X, y, groups = data[FEATURES], data["target"], data["ID"]
 
     # NHANES rows are resampled, so one person can appear several times:

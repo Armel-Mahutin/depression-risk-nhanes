@@ -1,6 +1,6 @@
 """REST API for the depression-risk screening model.
 
-Run locally: uvicorn api.main:app --reload
+Run locally: uvicorn main:app --reload
 Docs: http://127.0.0.1:8000/docs
 """
 from __future__ import annotations
@@ -11,7 +11,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from deprisk.predict import load, predict
+from predict import load, predict
 
 DISCLAIMER = (
     "Educational project. This estimate is not a diagnosis and does not replace a health "

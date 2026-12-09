@@ -13,8 +13,8 @@ import pandas as pd
 import requests
 import streamlit as st
 
-from deprisk.features import CHOICES
-from deprisk.predict import load, predict
+from features import CHOICES
+from predict import load, predict
 
 API_URL = os.environ.get("API_URL", "").rstrip("/")
 
@@ -137,7 +137,7 @@ with st.expander(t["about"]):
     st.write(f"**Model**: {meta['model']} · v{meta['version']} · {meta['data']}")
     st.write(f"**Target**: {meta['target']}")
     st.write("**Test set**:", meta["test"])
-    for img in ["reports/performance.png", "reports/importance.png"]:
+    for img in ["performance.png", "importance.png"]:
         if os.path.exists(img):
             st.image(img)
     st.write("**Most important features**:", ", ".join(d["feature"] for d in meta["importance"][:6]))
